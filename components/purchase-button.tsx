@@ -52,18 +52,23 @@ export default function PurchaseButton({
   const isWhatsapp = kind === "whatsapp";
   const content = (
     <>
-      <span className="purchase-button-label">
+      <span className="flex h-[25px] items-center border-l border-white/55 pl-3 font-[family-name:Arial,sans-serif] text-lg">
         {isWhatsapp ? <WhatsappIcon /> : <ShopeeIcon />}
         {isWhatsapp ? "WHATSAPP" : "SHOPEE"}
       </span>
-      <span aria-hidden="true" className="purchase-arrow">
+      <span aria-hidden="true" className="flex h-[25px] items-center border-l border-white/55 pl-3 font-[family-name:Arial,sans-serif] text-lg">
         ↗
       </span>
     </>
   );
   if (href) {
     return (
-      <a className={className} href={href} rel="noreferrer" target="_blank">
+      <a
+        className={`${className} flex h-[50px] w-[220px] min-w-0 items-center justify-between px-4 font-[family-name:var(--font-barlow)] text-[15px] font-extrabold tracking-[0.07em] focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 max-[700px]:h-12`}
+        href={href}
+        rel="noreferrer"
+        target="_blank"
+      >
         {content}
       </a>
     );
@@ -71,7 +76,7 @@ export default function PurchaseButton({
   return (
     <button
       aria-label={`${isWhatsapp ? "WhatsApp" : "Shopee"} order link not configured`}
-      className={`${className} purchase-unavailable`}
+      className={`${className} flex h-[50px] w-[220px] min-w-0 items-center justify-between border-0 px-4 font-[family-name:var(--font-barlow)] text-[15px] font-extrabold tracking-[0.07em] opacity-100 disabled:cursor-default focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 max-[700px]:h-12`}
       disabled
       type="button"
     >

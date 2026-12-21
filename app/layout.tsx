@@ -26,8 +26,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${dmSans.variable} ${barlow.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${dmSans.variable} ${barlow.variable} scroll-smooth`}
+    >
+      <body className="bg-white font-sans text-[#090909]">{children}</body>
     </html>
   );
 }

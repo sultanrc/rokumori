@@ -23,10 +23,13 @@ export default function ShopProductPage(props: PageProps<"/shop/[slug]">) {
   return (
     <Suspense
       fallback={
-        <main aria-busy="true" className="product-page">
-          <div className="product-layout">
-            <div className="product-main-placeholder" />
-            <div className="product-information" />
+        <main
+          aria-busy="true"
+          className="mx-auto mb-[70px] mt-20 w-[min(calc(100%_-_48px),1184px)] max-[700px]:mb-12 max-[700px]:mt-4 max-[700px]:w-[calc(100%_-_32px)]"
+        >
+          <div className="grid grid-cols-2 items-start gap-16 max-[700px]:grid-cols-1 max-[700px]:gap-7">
+            <div className="aspect-[1.25] w-full bg-[#d9d9d9] max-[700px]:aspect-square" />
+            <div className="min-w-0" />
           </div>
         </main>
       }

@@ -1,68 +1,68 @@
 export const collectionData = [
   {
     name: "Hoshi",
-    posterColor: "poster-placeholder-pink",
+    posterColor: "bg-[#f4dce8]",
     posterAsset: "/images/collections/hoshi.jpg",
     products: [
       {
         name: "Hoshi Co-Ords",
-        color: "product-placeholder-pink",
+        color: "bg-[#f4dce8]",
         asset: "/images/products/hoshi-co-ords.jpg",
       },
       {
         name: "Hoshi Top",
-        color: "product-placeholder-gray",
+        color: "bg-[#d9d9d9]",
         asset: "/images/products/hoshi-top.jpg",
       },
     ],
   },
   {
     name: "Hotties",
-    posterColor: "poster-placeholder-gray",
+    posterColor: "bg-[#d9d9d9]",
     posterAsset: "/images/collections/hotties.jpg",
     products: [
       {
         name: "Black Hotties Tube Top",
-        color: "product-placeholder-gray",
+        color: "bg-[#d9d9d9]",
         asset: "/images/products/black-hotties-tube-top.jpg",
       },
       {
         name: "Hotties Tube Top",
-        color: "product-placeholder-pink",
+        color: "bg-[#f4dce8]",
         asset: "/images/products/hotties-tube-top.jpg",
       },
     ],
   },
   {
     name: "Tora Top",
-    posterColor: "poster-placeholder-pink",
+    posterColor: "bg-[#f4dce8]",
     posterAsset: "/images/collections/tora-top.jpg",
     products: [
       {
         name: "Tora Top",
-        color: "product-placeholder-gray",
+        color: "bg-[#d9d9d9]",
         asset: "/images/products/tora-top-01.jpg",
       },
       {
         name: "Tora Top",
-        color: "product-placeholder-pink",
+        color: "bg-[#f4dce8]",
         asset: "/images/products/tora-top-02.jpg",
       },
     ],
   },
   {
     name: "FUR Top",
-    posterColor: "poster-placeholder-gray",
+    posterColor: "bg-[#d9d9d9]",
     posterAsset: "/images/collections/fur-top.jpg",
     products: [
       {
         name: "FUR Top",
-        color: "product-placeholder-pink",
+        color: "bg-[#f4dce8]",
         asset: "/images/products/fur-top-01.jpg",
       },
       {
         name: "FUR Top",
-        color: "product-placeholder-gray",
+        color: "bg-[#d9d9d9]",
         asset: "/images/products/fur-top-02.jpg",
       },
     ],
