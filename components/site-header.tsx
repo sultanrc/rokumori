@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -34,20 +37,58 @@ function BagIcon() {
 }
 
 export default function SiteHeader() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="h-[88px] bg-white px-6 max-[700px]:h-16 max-[700px]:px-4">
+    <header
+      className={`sticky top-0 z-50 px-6 transition-all duration-300 max-[700px]:px-4 ${
+        isScrolled
+          ? "h-12 bg-white/75 shadow-xs backdrop-blur-md max-[700px]:h-10"
+          : "h-[88px] bg-white max-[700px]:h-16"
+      }`}
+    >
       <div className="mx-auto grid h-full w-full max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center max-[700px]:grid-cols-[1fr_auto]">
         <Link
           aria-label="Rokumori home"
-          className="w-fit text-[19px] font-extrabold tracking-[-0.07em] focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 max-[700px]:text-[17px]"
+          className="relative flex h-full w-[180px] items-center overflow-hidden focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 max-[700px]:w-[140px]"
           href="/"
         >
+          {/* Logo awal (saat di paling atas) */}
           <Image
             src="/logo.png"
             alt="Rokumori Logo"
-            width={85}
-            height={75}
+            width={120}
+            height={100}
             priority
+            className={`absolute left-4 h-25 w-auto max-w-none object-contain transition-all duration-300 max-[700px]:h-12 ${
+              isScrolled
+                ? "pointer-events-none -translate-y-2 scale-90 opacity-0"
+                : "translate-y-0 scale-100 opacity-100"
+            }`}
+          />
+          {/* Logo baru (saat di-scroll) */}
+          <Image
+            src="/logo_font.png"
+            alt="Rokumori Logo"
+            width={240}
+            height={240}
+            priority
+            className={`absolute left-0 h-auto w-[150px] max-w-none object-contain transition-all duration-300 max-[700px]:w-[120px] ${
+              isScrolled
+                ? "translate-y-0 scale-100 opacity-100"
+                : "pointer-events-none translate-y-2 scale-90 opacity-0"
+            }`}
           />
         </Link>
         <nav
@@ -102,9 +143,9 @@ export default function SiteHeader() {
               priority
             />
           </Link>
-          <Link aria-label="Search" href="">
+          {/* <Link aria-label="Search" href="">
             <SearchIcon />
-          </Link>
+          </Link> */}
         </div>
         <div className="hidden items-center gap-5 max-[700px]:flex">
           <button aria-label="Search" type="button">

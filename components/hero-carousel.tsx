@@ -1,37 +1,59 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type PointerEvent } from "react";
 
 const posters = [
   {
-    name: "Campaign poster one",
-    tone:
-      "bg-[#e7e1e2] before:inset-[9%_8%] before:border before:border-black/[0.08]",
-    asset: "/images/campaign/campaign-left.jpg",
+    name: "Too Hot to Miss",
+    src: "/carousel/art1.jpeg",
   },
   {
-    name: "TOO HOT TO MISS",
-    tone:
-      "bg-[#e2dada] before:inset-[7%] before:border before:border-black/[0.10] after:absolute after:left-1/2 after:top-1/2 after:aspect-[0.72] after:w-[42%] after:-translate-x-1/2 after:-translate-y-1/2 after:bg-[#d3cbcb]",
-    asset: "/images/campaign/too-hot-to-miss.jpg",
+    name: "Your Next Favorite Fit",
+    src: "/carousel/art2.jpeg",
   },
   {
-    name: "Campaign poster three",
-    tone:
-      "bg-[#e5dfde] before:inset-[10%_7%] before:border before:border-black/[0.08]",
-    asset: "/images/campaign/campaign-right.jpg",
+    name: "Tora Top and Hotties",
+    src: "/carousel/art3.png",
+  },
+  {
+    name: "The Hot Girl Selection",
+    src: "/carousel/art4.png",
   },
 ];
 
-function Poster({ index, active = false }: { index: number; active?: boolean }) {
+function posterAt(index: number) {
+  return (index + posters.length) % posters.length;
+}
+
+function PosterCard({
+  index,
+  active = false,
+  className = "",
+}: {
+  index: number;
+  active?: boolean;
+  className?: string;
+}) {
   const poster = posters[index];
+
   return (
     <div
-      aria-label={`${poster.name} — campaign artwork placeholder`}
-      className={`relative aspect-[0.77] w-full overflow-hidden before:absolute before:content-[''] after:content-[''] max-[700px]:w-[78%] ${poster.tone} ${active ? "aspect-[0.82] max-[700px]:aspect-[0.84]" : "max-[700px]:aspect-[0.84]"}`}
-      data-asset={poster.asset}
-      role="img"
-    />
+      aria-hidden={!active}
+      aria-label={`Poster ${index + 1} dari ${posters.length}: ${poster.name}`}
+      aria-roledescription="slide"
+      className={`relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-white shadow-sm ${active ? "shadow-[0_16px_48px_rgba(15,23,42,0.12)]" : "scale-[0.94] opacity-75"} ${className}`}
+      role="group"
+    >
+      <Image
+        alt=""
+        className="object-contain"
+        fill
+        priority={active}
+        sizes={active ? "(max-width: 700px) 85vw, 36vw" : "30vw"}
+        src={poster.src}
+      />
+    </div>
   );
 }
 
@@ -50,7 +72,7 @@ function Arrow({ direction }: { direction: "previous" | "next" }) {
 }
 
 export default function HeroCarousel() {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -59,100 +81,86 @@ export default function HeroCarousel() {
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
     if (touchStart === null) return;
+
     const distance = event.clientX - touchStart;
     if (Math.abs(distance) > 40) {
-      setActiveIndex((index) =>
-        distance < 0
-          ? (index + 1) % posters.length
-          : (index - 1 + posters.length) % posters.length,
-      );
+      setActiveIndex((index) => posterAt(index + (distance < 0 ? 1 : -1)));
     }
     setTouchStart(null);
   }
 
   function move(direction: -1 | 1) {
-    setActiveIndex(
-      (index) => (index + direction + posters.length) % posters.length,
-    );
+    setActiveIndex((index) => posterAt(index + direction));
   }
+
+  const previousIndex = posterAt(activeIndex - 1);
+  const nextIndex = posterAt(activeIndex + 1);
 
   return (
     <section
-      aria-label="Campaign carousel"
+      aria-label="Campaign posters"
       aria-roledescription="carousel"
-      className="relative mx-auto w-full max-w-[1440px] overflow-hidden px-14 pt-[26px] max-[700px]:px-0 max-[700px]:pt-3"
+      className="relative mx-auto w-full max-w-[1440px] px-4 pt-3 min-[701px]:px-14 min-[701px]:pt-[26px]"
       role="region"
     >
       <div
-        aria-hidden="true"
-        className="absolute left-[3.8%] top-[46%] z-[1] -rotate-12 font-[family-name:var(--font-dm-sans)] text-[52px] leading-none text-[#ee3290] max-[700px]:hidden"
-        data-asset="/images/ornaments/y2k-star.svg"
-      >
-        ✳
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute right-[3.8%] top-[46%] z-[1] font-[family-name:var(--font-dm-sans)] text-[34px] leading-none text-[#ee3290] max-[700px]:hidden"
-        data-asset="/images/ornaments/y2k-ring.svg"
-      >
-        ◉
-      </div>
-      <div className="mx-auto grid h-[clamp(350px,34vw,470px)] w-full max-w-[1100px] grid-cols-[1fr_1.13fr_1fr] items-center gap-[22px] max-[700px]:hidden">
-        <Poster index={0} />
-        <Poster index={1} active />
-        <Poster index={2} />
-      </div>
-      <div
-        className="hidden w-full touch-pan-y overflow-hidden max-[700px]:block"
+        className="relative mx-auto grid w-full max-w-[1100px] touch-pan-y grid-cols-1 justify-items-center gap-6 min-[701px]:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)_minmax(0,0.82fr)] min-[701px]:items-center"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => setTouchStart(null)}
       >
-        <div
-          className={`flex w-[300%] transition-transform duration-[280ms] ease-out ${["translate-x-0", "-translate-x-1/3", "-translate-x-2/3"][activeIndex]}`}
-        >
-          {posters.map((poster, index) => (
-            <div
-              className="flex w-1/3 flex-[0_0_33.333333%] justify-center px-[10px]"
-              key={poster.name}
-            >
-              <Poster index={index} active={index === activeIndex} />
-            </div>
-          ))}
-        </div>
+        <PosterCard
+          className="hidden min-[701px]:block"
+          index={previousIndex}
+        />
+        <PosterCard
+          active
+          className="max-w-[420px] min-[701px]:max-w-none"
+          index={activeIndex}
+        />
+        <PosterCard className="hidden min-[701px]:block" index={nextIndex} />
+
         <button
-          aria-label="Campaign sebelumnya"
-          className="absolute left-3 top-1/2 z-[2] grid h-[38px] w-8 -translate-y-1/2 cursor-pointer place-items-center border-0 bg-white/[0.78] focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4"
+          aria-label="Poster sebelumnya"
+          className="absolute left-2 top-1/2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/90 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 min-[701px]:-left-12"
           onClick={() => move(-1)}
           type="button"
         >
           <Arrow direction="previous" />
         </button>
         <button
-          aria-label="Campaign berikutnya"
-          className="absolute right-3 top-1/2 z-[2] grid h-[38px] w-8 -translate-y-1/2 cursor-pointer place-items-center border-0 bg-white/[0.78] focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4"
+          aria-label="Poster berikutnya"
+          className="absolute right-2 top-1/2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/90 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 min-[701px]:-right-12"
           onClick={() => move(1)}
           type="button"
         >
           <Arrow direction="next" />
         </button>
       </div>
+
       <div
-        aria-label="Pilih campaign"
-        className="hidden justify-center gap-[7px] pt-[15px] max-[700px]:flex"
+        aria-label="Pilih poster campaign"
+        className="mt-[15px] flex items-center justify-center gap-2"
         role="group"
       >
         {posters.map((poster, index) => (
           <button
-            aria-label={`Tampilkan ${poster.name}`}
+            aria-label={`Tampilkan poster ${index + 1}: ${poster.name}`}
             aria-current={index === activeIndex ? "true" : undefined}
-            className={`h-1.5 w-1.5 cursor-pointer rounded-full border-0 p-0 focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 ${index === activeIndex ? "bg-[#111]" : "bg-[#d2d2d2]"}`}
-            key={poster.name}
+            className={`h-1.5 cursor-pointer rounded-full border-0 p-0 transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 ${
+              index === activeIndex
+                ? "w-8 bg-[#ed3493]"
+                : "w-1.5 bg-neutral-300 hover:bg-neutral-500"
+            }`}
+            key={poster.src}
             onClick={() => setActiveIndex(index)}
             type="button"
           />
         ))}
       </div>
+      <p aria-live="polite" className="sr-only">
+        Poster {activeIndex + 1} dari {posters.length}: {posters[activeIndex].name}
+      </p>
     </section>
   );
 }
