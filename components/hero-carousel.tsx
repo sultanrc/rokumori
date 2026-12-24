@@ -26,35 +26,11 @@ function posterAt(index: number) {
   return (index + posters.length) % posters.length;
 }
 
-function PosterCard({
-  index,
-  active = false,
-  className = "",
-}: {
-  index: number;
-  active?: boolean;
-  className?: string;
-}) {
-  const poster = posters[index];
-
-  return (
-    <div
-      aria-hidden={!active}
-      aria-label={`Poster ${index + 1} dari ${posters.length}: ${poster.name}`}
-      aria-roledescription="slide"
-      className={`relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-white shadow-sm ${active ? "shadow-[0_16px_48px_rgba(15,23,42,0.12)]" : "scale-[0.94] opacity-75"} ${className}`}
-      role="group"
-    >
-      <Image
-        alt=""
-        className="object-contain"
-        fill
-        priority={active}
-        sizes={active ? "(max-width: 700px) 85vw, 36vw" : "30vw"}
-        src={poster.src}
-      />
-    </div>
-  );
+function getRelativeOffset(index: number, activeIndex: number, total: number) {
+  let offset = index - activeIndex;
+  if (offset > total / 2) offset -= total;
+  if (offset < -total / 2) offset += total;
+  return offset;
 }
 
 function Arrow({ direction }: { direction: "previous" | "next" }) {
@@ -93,9 +69,6 @@ export default function HeroCarousel() {
     setActiveIndex((index) => posterAt(index + direction));
   }
 
-  const previousIndex = posterAt(activeIndex - 1);
-  const nextIndex = posterAt(activeIndex + 1);
-
   return (
     <section
       aria-label="Campaign posters"
@@ -104,25 +77,73 @@ export default function HeroCarousel() {
       role="region"
     >
       <div
-        className="relative mx-auto grid w-full max-w-[1100px] touch-pan-y grid-cols-1 justify-items-center gap-6 min-[701px]:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)_minmax(0,0.82fr)] min-[701px]:items-center"
+        className="relative mx-auto flex w-full max-w-[1100px] touch-pan-y select-none items-center justify-center"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => setTouchStart(null)}
       >
-        <PosterCard
-          className="hidden min-[701px]:block"
-          index={previousIndex}
-        />
-        <PosterCard
-          active
-          className="max-w-[420px] min-[701px]:max-w-none"
-          index={activeIndex}
-        />
-        <PosterCard className="hidden min-[701px]:block" index={nextIndex} />
+        {/* Area track carousel */}
+        <div className="relative flex w-full items-center justify-center overflow-x-clip py-2">
+          {/* Spacer untuk menjaga tinggi container tetap sesuai rasio 4:5 */}
+          <div
+            aria-hidden="true"
+            className="invisible aspect-[4/5] w-full max-w-105 min-[701px]:w-[36%] min-[701px]:max-w-none"
+          />
+
+          {posters.map((poster, index) => {
+            const offset = getRelativeOffset(
+              index,
+              activeIndex,
+              posters.length,
+            );
+            const isActive = offset === 0;
+            const isPrev = offset === -1;
+            const isNext = offset === 1;
+
+            let positionClasses =
+              "pointer-events-none z-0 translate-x-0 scale-75 opacity-0";
+
+            if (isActive) {
+              positionClasses =
+                "z-20 translate-x-0 scale-100 opacity-100 shadow-[0_16px_48px_rgba(15,23,42,0.12)]";
+            } else if (isPrev) {
+              positionClasses =
+                "pointer-events-none z-10 -translate-x-full scale-95 opacity-0 min-[701px]:pointer-events-auto min-[701px]:-translate-x-[96%] min-[701px]:scale-[0.82] min-[701px]:cursor-pointer min-[701px]:opacity-75 min-[701px]:hover:opacity-90";
+            } else if (isNext) {
+              positionClasses =
+                "pointer-events-none z-10 translate-x-full scale-95 opacity-0 min-[701px]:pointer-events-auto min-[701px]:translate-x-[96%] min-[701px]:scale-[0.82] min-[701px]:cursor-pointer min-[701px]:opacity-75 min-[701px]:hover:opacity-90";
+            }
+
+            return (
+              <div
+                key={poster.src}
+                aria-hidden={!isActive}
+                aria-label={`Poster ${index + 1} dari ${posters.length}: ${poster.name}`}
+                aria-roledescription="slide"
+                onClick={() => {
+                  if (isPrev) move(-1);
+                  if (isNext) move(1);
+                }}
+                className={`absolute aspect-[4/5] w-full max-w-105 overflow-hidden rounded-sm bg-white shadow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform min-[701px]:w-[36%] min-[701px]:max-w-none ${positionClasses}`}
+                role="group"
+              >
+                <Image
+                  alt=""
+                  className="pointer-events-none object-contain"
+                  draggable={false}
+                  fill
+                  priority={isActive}
+                  sizes={isActive ? "(max-width: 700px) 85vw, 36vw" : "30vw"}
+                  src={poster.src}
+                />
+              </div>
+            );
+          })}
+        </div>
 
         <button
           aria-label="Poster sebelumnya"
-          className="absolute left-2 top-1/2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/90 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 min-[701px]:-left-12"
+          className="absolute left-2 top-1/2 z-30 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/90 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 min-[701px]:-left-12"
           onClick={() => move(-1)}
           type="button"
         >
@@ -130,7 +151,7 @@ export default function HeroCarousel() {
         </button>
         <button
           aria-label="Poster berikutnya"
-          className="absolute right-2 top-1/2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/90 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 min-[701px]:-right-12"
+          className="absolute right-2 top-1/2 z-30 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/90 shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-[#ed3493] focus-visible:outline-offset-4 min-[701px]:-right-12"
           onClick={() => move(1)}
           type="button"
         >
@@ -159,7 +180,8 @@ export default function HeroCarousel() {
         ))}
       </div>
       <p aria-live="polite" className="sr-only">
-        Poster {activeIndex + 1} dari {posters.length}: {posters[activeIndex].name}
+        Poster {activeIndex + 1} dari {posters.length}:{" "}
+        {posters[activeIndex].name}
       </p>
     </section>
   );

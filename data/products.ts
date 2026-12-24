@@ -10,9 +10,9 @@ export type Product = {
   };
 };
 
-export const storeLinks: Product["purchaseUrls"] = {
-  whatsapp: null,
-  shopee: null,
+export const storeLinks = {
+  whatsapp: "https://wa.me/6281234567890", // atau "#" untuk testing
+  shopee: "https://shopee.co.id/namatoko", // atau "#" untuk testing
 };
 
 export const products: Record<string, Product> = {
