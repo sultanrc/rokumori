@@ -100,28 +100,27 @@ export default function SiteFooter() {
           {/* Logo Metode Pembayaran (QRIS, GoPay, DANA, LinkAja) */}
           <div
             aria-label="Payment methods"
-            className="mt-10 flex items-center gap-4 max-[700px]:mt-[25px] max-[700px]:w-full max-[700px]:justify-center max-[700px]:gap-[14px]"
+            className="mt-10 flex items-center gap-6 max-[700px]:mt-[25px] max-[700px]:w-full max-[700px]:justify-center max-[700px]:gap-[14px]"
           >
-            {/* Ganti src dengan path file gambar payment kamu di folder public */}
             <img
               alt="QRIS"
-              className="h-4 w-auto object-contain max-[700px]:size-[42px] max-[700px]:shrink-0"
-              src="/images/payments/qris.svg"
+              className="h-11 w-auto object-contain max-[700px]:size-[80px] max-[700px]:shrink-0"
+              src="/payments/qris.png"
             />
             <img
               alt="GoPay"
-              className="h-4 w-auto object-contain max-[700px]:size-[42px] max-[700px]:shrink-0"
-              src="/images/payments/gopay.svg"
+              className="h-11 w-auto object-contain max-[700px]:size-[80px] max-[700px]:shrink-0"
+              src="/payments/gopay.png"
             />
             <img
               alt="DANA"
-              className="h-4 w-auto object-contain max-[700px]:size-[42px] max-[700px]:shrink-0"
-              src="/images/payments/dana.svg"
+              className="h-11 w-auto object-contain max-[700px]:size-[80px] max-[700px]:shrink-0"
+              src="/payments/dana.png"
             />
             <img
               alt="LinkAja"
-              className="h-7 w-auto object-contain max-[700px]:size-[42px] max-[700px]:shrink-0"
-              src="/images/payments/linkaja.svg"
+              className="h-11 w-auto object-contain max-[700px]:size-[80px] max-[700px]:shrink-0"
+              src="/payments/linkaja.png"
             />
           </div>
         </div>

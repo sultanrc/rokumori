@@ -170,15 +170,15 @@ export default function ProductDetail({ product }: { product: Product }) {
               />
             </div>
           </div>
-          <SizeGuide />
+          {/* <SizeGuide /> */}
         </div>
       </div>
       <section
         aria-labelledby="related-title"
-        className="mt-[82px] border-t border-[#d9d9d9] pt-[22px] max-[700px]:mt-12 max-[700px]:pt-[18px]"
+        className="mt-[82px] pt-[22px] max-[700px]:mt-12 max-[700px]:pt-[18px]"
       >
         <h2
-          className="mb-7 mt-0 text-center text-xs font-semibold tracking-[0.12em] max-[700px]:mb-5 max-[700px]:text-[11px]"
+          className="mb-7 mt-0 text-center text-xs font-semibold max-[700px]:mb-5 max-[700px]:text-[11px]"
           id="related-title"
         >
           RELATED PRODUCTS

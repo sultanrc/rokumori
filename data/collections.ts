@@ -7,11 +7,13 @@ export const collectionData = [
     products: [
       {
         name: "Hoshi Co-Ords",
+        slug: "hoshi-co-ords",
         color: "bg-[#f4dce8]",
         asset: "/images/products/hoshi-co-ords.jpg",
       },
       {
         name: "Hoshi Top",
+        slug: "hoshi-top",
         color: "bg-[#d9d9d9]",
         asset: "/images/products/hoshi-top.jpg",
       },
@@ -25,11 +27,13 @@ export const collectionData = [
     products: [
       {
         name: "Black Hotties Tube Top",
+        slug: "black-hotties-tube-top",
         color: "bg-[#d9d9d9]",
         asset: "/images/products/black-hotties-tube-top.jpg",
       },
       {
         name: "Hotties Tube Top",
+        slug: "hotties-tube-top",
         color: "bg-[#f4dce8]",
         asset: "/images/products/hotties-tube-top.jpg",
       },
@@ -43,11 +47,13 @@ export const collectionData = [
     products: [
       {
         name: "Tora Top",
+        slug: "tora-top-01",
         color: "bg-[#d9d9d9]",
         asset: "/images/products/tora-top-01.jpg",
       },
       {
         name: "Tora Top",
+        slug: "tora-top-02",
         color: "bg-[#f4dce8]",
         asset: "/images/products/tora-top-02.jpg",
       },
@@ -61,11 +67,13 @@ export const collectionData = [
     products: [
       {
         name: "FUR Top",
+        slug: "fur-top-01",
         color: "bg-[#f4dce8]",
         asset: "/images/products/fur-top-01.jpg",
       },
       {
         name: "FUR Top",
+        slug: "fur-top-02",
         color: "bg-[#d9d9d9]",
         asset: "/images/products/fur-top-02.jpg",
       },

@@ -105,7 +105,7 @@ export default function HeroCarousel() {
 
             if (isActive) {
               positionClasses =
-                "z-20 translate-x-0 scale-100 opacity-100 shadow-[0_16px_48px_rgba(15,23,42,0.12)]";
+                "z-20 translate-x-0 scale-100 opacity-100";
             } else if (isPrev) {
               positionClasses =
                 "pointer-events-none z-10 -translate-x-full scale-95 opacity-0 min-[701px]:pointer-events-auto min-[701px]:-translate-x-[96%] min-[701px]:scale-[0.82] min-[701px]:cursor-pointer min-[701px]:opacity-75 min-[701px]:hover:opacity-90";
@@ -124,7 +124,7 @@ export default function HeroCarousel() {
                   if (isPrev) move(-1);
                   if (isNext) move(1);
                 }}
-                className={`absolute aspect-[4/5] w-full max-w-105 overflow-hidden rounded-sm bg-white shadow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform min-[701px]:w-[36%] min-[701px]:max-w-none ${positionClasses}`}
+                className={`absolute aspect-[4/5] w-full max-w-105 overflow-hidden bg-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform min-[701px]:w-[36%] min-[701px]:max-w-none ${positionClasses}`}
                 role="group"
               >
                 <Image
