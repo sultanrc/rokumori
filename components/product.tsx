@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Product } from "@/data/products";
-import PurchaseButton from "@/components/purchase-button";
+import PurchaseButton from "@/components/buy-button";
 
 const sizes = ["S", "M", "L", "XL"] as const;
 const measurements = [

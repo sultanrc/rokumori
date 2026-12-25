@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import ProductDetail from "@/components/product-detail";
+import ProductDetail from "@/components/product";
 import { products } from "@/data/products";
 
 export function generateStaticParams() {

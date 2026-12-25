@@ -1,6 +1,7 @@
 export const collectionData = [
   {
     name: "Hoshi",
+    mobileHeading: "HOSHI SET",
     posterColor: "bg-[#f4dce8]",
     posterAsset: "/images/collections/hoshi.jpg",
     products: [
@@ -18,6 +19,7 @@ export const collectionData = [
   },
   {
     name: "Hotties",
+    mobileHeading: "HOTTIES SET",
     posterColor: "bg-[#d9d9d9]",
     posterAsset: "/images/collections/hotties.jpg",
     products: [
@@ -35,6 +37,7 @@ export const collectionData = [
   },
   {
     name: "Tora Top",
+    mobileHeading: "TORA TOP",
     posterColor: "bg-[#f4dce8]",
     posterAsset: "/images/collections/tora-top.jpg",
     products: [
@@ -52,6 +55,7 @@ export const collectionData = [
   },
   {
     name: "FUR Top",
+    mobileHeading: "FUR TOP",
     posterColor: "bg-[#d9d9d9]",
     posterAsset: "/images/collections/fur-top.jpg",
     products: [
